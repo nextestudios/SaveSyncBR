@@ -4,3 +4,11 @@ backup/
 *.egg-info/
 tmp/
 param.sfo
+/games/
+backups/
+library.json
+library.json.bak
+*.sav
+*.save
+*.zip
+.env

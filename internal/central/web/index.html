@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SaveSync BR • Biblioteca</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <b class="brand"
+          ><svg
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 17L15 7H34L25 16M35 23L25 33H6L15 24" /></svg
+          >SaveSync <small>BR</small></b
+        ><button id="network">
+          <i></i><span id="status">Conectar PS5</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <div class="row start">
+        <div>
+          <small>GERENCIADOR DE SAVES</small>
+          <h1>Biblioteca</h1>
+        </div>
+        <button class="primary" id="add">＋ Adicionar jogo</button>
+      </div>
+      <div id="alert" role="alert" hidden></div>
+      <section id="ps5" hidden aria-label="Biblioteca do PS5">
+        <div class="row">
+          <h2>Saves do PS5</h2>
+          <div class="row">
+            <button id="reloadPS5">Atualizar</button>
+            <button id="togglePS5" aria-controls="catalog" aria-expanded="true">
+              Recolher
+            </button>
+          </div>
+        </div>
+        <div id="catalog">
+          <p id="userWarning" class="note" hidden></p>
+          <div class="ps-filters">
+            <label>Origem<select id="psSource"></select></label>
+            <label>Usuário do PS5<select id="owner"></select></label>
+            <label
+              >Buscar no console<input
+                type="search"
+                id="searchPS5"
+                placeholder="Jogo, ID, usuário ou slot"
+            /></label>
+          </div>
+          <div class="row ps-counts">
+            <p id="found" aria-live="polite"></p>
+            <button class="quiet" id="clearPS5">Limpar filtros</button>
+          </div>
+          <div id="psList" tabindex="0" aria-label="Jogos e slots"></div>
+        </div>
+      </section>
+      <div class="layout">
+        <aside>
+          <input
+            id="filter"
+            type="search"
+            placeholder="Buscar jogo ou origem"
+            aria-label="Buscar jogo ou origem"
+          />
+          <div id="games"></div>
+        </aside>
+        <section id="details" aria-live="polite">
+          Carregando biblioteca…
+        </section>
+      </div>
+      <footer><span>SaveSync BR · 0.2 · <a href="titles-license.txt" target="_blank" rel="noopener">Catálogo de títulos</a></span><span id="root"></span></footer>
+    </main>
+    <dialog id="editor">
+      <form id="form">
+        <div class="row">
+          <h2 id="heading">Adicionar jogo</h2>
+          <button type="button" data-close aria-label="Fechar">×</button>
+        </div>
+        <label>Perfil do jogo<select id="profile"></select></label>
+        <div id="suggestions"></div>
+        <div class="fields">
+          <label>Nome<input required maxlength="120" id="name" /></label
+          ><label>Origem<select id="store"></select></label>
+        </div>
+        <label
+          >Pasta dos saves no PC
+          <div class="row">
+            <input required id="folder" placeholder="C:\Jogos\Saves" /><button
+              id="browse"
+              type="button"
+            >
+              Escolher
+            </button>
+          </div></label
+        >
+        <div class="fields">
+          <label
+            >Executável opcional<input
+              id="exe"
+              placeholder="C:\Jogos\Jogo.exe" /></label
+          ><label
+            >ID do PS5 opcional<input id="title" placeholder="PPSA12345"
+          /></label>
+        </div>
+        <p id="hint"></p>
+        <div class="row end">
+          <button type="button" data-close>Cancelar</button
+          ><button class="primary">Salvar jogo</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="picker">
+      <div class="row">
+        <h2>Escolher pasta</h2>
+        <button data-close>×</button>
+      </div>
+      <div id="dirs"></div>
+    </dialog>
+    <dialog id="console">
+      <form id="link">
+        <div class="row">
+          <h2>Conectar ao PS5</h2>
+          <button data-close type="button">×</button>
+        </div>
+        <p>
+          Abra o Garlic Save Manager no PS5 e informe o endereço na sua rede
+          local.
+        </p>
+        <label
+          >Endereço do Garlic<input
+            type="url"
+            required
+            placeholder="http://192.168.0.150:8082"
+            id="url"
+        /></label>
+        <div class="row end">
+          <button type="button" id="disconnect">Desconectar</button
+          ><button class="primary">Buscar saves</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="review">
+      <div id="summary"></div>
+      <div class="row end">
+        <button data-close>Fechar</button
+        ><button id="apply" class="danger">Confirmar envio</button>
+      </div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>
